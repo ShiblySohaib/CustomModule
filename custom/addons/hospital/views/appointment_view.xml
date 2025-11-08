@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_hospital_appointment_tree" model="ir.ui.view">
+        <field name="model">hospital.appointment</field>
+        <field name="name">hospital.appointment.tree</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="reference" string="Reference"/>
+                <field name="patient_id" string="Patient"/>
+                <field name="appointment_date" string="Appointment Date"/>
+                <field name="state" string="Status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hospital_appointment_form" model="ir.ui.view">
+        <field name="model">hospital.appointment</field>
+        <field name="name">hospital.appointment.form</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object" invisible="state != 'draft'" class="oe_highlight"/>
+                    <button name="action_complete" string="Complete" type="object" invisible="state != 'confirmed'" class="oe_highlight"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('completed', 'canceled')" class="oe_highlight"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,completed,canceled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="reference" string="Reference"/>
+                            <field name="patient_id" string="Patient"/>
+                            <field name="appointment_date" string="Appointment Date"/>
+                        </group>
+                        <group>
+                            <field name="note" string="Notes"/>
+                            <field name="state" string="Status"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div></form>
+        </field>
+    </record>
+
+
+
+
+    <record id="action_hospital_appointment" model="ir.actions.act_window">
+        <field name="name">appointments</field>
+        <field name="res_model">hospital.appointment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids"
+            eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_hospital_appointment_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_hospital_appointment_form')})
+        ]">
+        </field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your First appointment !
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Odoo",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/odoo-server/odoo-bin",
+      "args": [
+        "-c", "odoo.conf",
+        "--dev", "all",
+        "-u", "hospital"
+      ],
+      "console": "integratedTerminal",
+    }
+  ]
+}
